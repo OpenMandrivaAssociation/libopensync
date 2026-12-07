@@ -17,18 +17,15 @@
 # libopensync, so --no-undefined cannot be satisfied.
 %global _disable_ld_no_undefined 1
 
-# The bindings look for Python 2.7, which Cooker no longer has.
-%define with_python 0
-%{?_without_python: %{expand: %%global _with_python 0}}
-
 Summary:	Multi-platform PIM synchronization framework
 Name:		libopensync
 Epoch:		1
 Version:	0.22
-Release:	34
+Release:	35
 License:	GPLv2+
 Group:		System/Libraries
 Url:		https://www.opensync.org/
+Obsoletes:	%{name}-python < %{EVRD}
 Source0:	http://www.opensync.org/download/releases/%{version}/%{name}-%{version}.tar.bz2
 #Source1:	opensync.py
 Patch0:		libopensync-python-lib-check-lib64.patch
@@ -94,19 +91,6 @@ Provides:	%{name}-devel = %{EVRD}
 %description -n %{devname}
 Libraries and includes files for developing programs based on %{name}.
 
-%if %{with_python}
-%package python
-Summary:	Python bindings for %{name}
-Group:		Development/Python
-BuildRequires: pkgconfig(python2)
-
-%description python
-Python bindings for %{name}.
-
-%files python
-%{py2_platsitedir}/*
-%endif
-
 %prep
 %setup -q
 %autopatch -p1
@@ -123,11 +107,7 @@ export CFLAGS="%{optflags} -Wno-error -std=gnu17 -include stdlib.h"
 export PYTHON=python
 %configure2_5x \
 	--disable-static \
-%if %{with_python}
-	--enable-python \
-%else
 	--disable-python \
-%endif
 	--disable-debug \
 	--enable-engine \
 	--enable-tools
