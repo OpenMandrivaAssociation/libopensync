@@ -21,7 +21,7 @@ Summary:	Multi-platform PIM synchronization framework
 Name:		libopensync
 Epoch:		1
 Version:	0.22
-Release:	35
+Release:	36
 License:	GPLv2+
 Group:		System/Libraries
 Url:		https://www.opensync.org/
